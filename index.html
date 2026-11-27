@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#17140e" />
     <title>Basil House</title>
-    <script type="module" crossorigin src="/basil-house-demo/assets/index-ROo38YHm.js"></script>
-    <link rel="stylesheet" crossorigin href="/basil-house-demo/assets/index-D0MlaP86.css">
+    <script type="module" crossorigin src="/basil-house-demo/assets/index-DaQM-fMm.js"></script>
+    <link rel="stylesheet" crossorigin href="/basil-house-demo/assets/index-DIF-T5hE.css">
   </head>
   <body>
-    <!-- One seamless muddy ground (a single full-screen filter, not a tiled image) -->
+    <!-- living light: slow drifting colour blooms and a few rising motes (sit under the grain) -->
+    <div class="aura" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>    <!-- One seamless muddy ground (a single full-screen filter, not a tiled image) -->
     <svg class="ground" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <filter id="mud" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="4" seed="7" result="a" />
@@ -22,6 +23,11 @@
       </filter>
       <rect width="100%" height="100%" filter="url(#mud)" />
     </svg>
-    <div id="root"></div>
+    <div class="motes" aria-hidden="true">
+      <i style="--x:8%;--s:3px;--d:23s;--l:-2s;--dx:30px"></i><i style="--x:19%;--s:2px;--d:31s;--l:-14s;--dx:-24px"></i><i style="--x:27%;--s:4px;--d:27s;--l:-7s;--dx:18px"></i>
+      <i style="--x:38%;--s:2px;--d:35s;--l:-20s;--dx:-34px"></i><i style="--x:46%;--s:3px;--d:25s;--l:-11s;--dx:26px"></i><i style="--x:55%;--s:2px;--d:33s;--l:-3s;--dx:-20px"></i>
+      <i style="--x:63%;--s:4px;--d:29s;--l:-17s;--dx:34px"></i><i style="--x:72%;--s:3px;--d:37s;--l:-9s;--dx:-30px"></i><i style="--x:81%;--s:2px;--d:24s;--l:-22s;--dx:22px"></i>
+      <i style="--x:90%;--s:3px;--d:30s;--l:-5s;--dx:-18px"></i><i style="--x:14%;--s:2px;--d:39s;--l:-26s;--dx:28px"></i><i style="--x:68%;--s:2px;--d:34s;--l:-30s;--dx:-26px"></i>
+    </div>    <div id="root"></div>
   </body>
 </html>
