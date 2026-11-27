@@ -2,11 +2,26 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#1f5c3a" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#17140e" />
     <title>Basil House</title>
-    <script type="module" crossorigin src="/basil-house-demo/assets/index-D0vG--NB.js"></script>
-    <link rel="stylesheet" crossorigin href="/basil-house-demo/assets/index-DIvZ53fy.css">
+    <script type="module" crossorigin src="/basil-house-demo/assets/index-CjGqcfEm.js"></script>
+    <link rel="stylesheet" crossorigin href="/basil-house-demo/assets/index-CmazZzF9.css">
   </head>
-  <body><div id="root"></div></body>
+  <body>
+    <!-- One seamless muddy ground (a single full-screen filter, not a tiled image) -->
+    <svg class="ground" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <filter id="mud" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="4" seed="7" result="a" />
+        <feColorMatrix in="a" values="0 0 0 0 .04  0 0 0 0 .025  0 0 0 0 0  2 0 0 0 -.8" result="mud" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="4" seed="19" result="b" />
+        <feColorMatrix in="b" values="0 0 0 0 .34  0 0 0 0 .38  0 0 0 0 .2  1.6 0 0 0 -.62" result="olive" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="c" />
+        <feColorMatrix in="c" values="0 0 0 0 .72  0 0 0 0 .62  0 0 0 0 .44  .6 0 0 0 -.2" result="grain" />
+        <feMerge><feMergeNode in="olive" /><feMergeNode in="mud" /><feMergeNode in="grain" /></feMerge>
+      </filter>
+      <rect width="100%" height="100%" filter="url(#mud)" />
+    </svg>
+    <div id="root"></div>
+  </body>
 </html>
